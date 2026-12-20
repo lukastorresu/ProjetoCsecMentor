@@ -57,8 +57,68 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Ajuda a identificar riscos, entender impactos e aplicar correções defensivas em ambientes autorizados | "Pode revisar esse código de laboratório em busca de vulnerabilidades?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+
+---
+
+## 🛡️ Minha evolução: Análise de Vulnerabilidades
+
+Neste projeto, evoluí o **DIO Agent** para atuar como um mentor de **segurança defensiva**. Em vez de responder direto com comandos ou soluções prontas, o agente agora confirma se o ambiente é próprio ou autorizado, coleta contexto aos poucos, avalia o risco com base em impacto, probabilidade e severidade e orienta a correção de forma didática.
+
+### Por que escolhi essa especialização
+
+Ao estudar cibersegurança, percebi que um chat genérico costuma despejar comandos sem saber se o servidor é de laboratório, qual é a exposição à rede ou qual é o meu nível de experiência. Especializando o agente, consigo praticar o raciocínio de análise de vulnerabilidades (entender o cenário → coletar contexto → avaliar risco → priorizar correções → prevenir) mantendo o foco ético e defensivo.
+
+### Arquivos criados e alterados
+
+**Criados:**
+
+- [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) — roteiro passo a passo que o agente segue em análises defensivas de vulnerabilidades (com `name`, `description`, limites de uso, processo em 5 etapas e regras de segurança).
+- [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) — resumo da skill voltado para leitura humana.
+- [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md) — base de conhecimento com os conceitos de **vulnerabilidade, ameaça e risco**, a **tríade CIA** (confidencialidade, integridade e disponibilidade), falhas comuns e boas práticas essenciais.
+- [`agent/app.py`](agent/app.py) — script local de laboratório com login em SQLite, usado para testar a análise e validar a mitigação de SQL Injection com consulta parametrizada (`?`).
+- [`docs/images/`](docs/images/) — pasta reservada para os prints dos testes.
+
+**Alterados:**
+
+- [`AGENTS.md`](AGENTS.md) — registro de `agent/knowledge/security-basics.md` na base de conhecimento e da skill `vulnerability-analysis` na tabela de skills.
+- [`agent/persona.md`](agent/persona.md) — inclusão da seção **Em temas de segurança**, definindo a postura de mentor defensivo e o uso da skill.
+- [`README.md`](README.md) — adição da skill na tabela principal e desta documentação da minha evolução.
+
+### Melhoria que escolhi
+
+Além do fluxo mínimo da skill, reforcei o projeto com três melhorias práticas:
+
+1. **Base de conhecimento mais completa:** no [`security-basics.md`](agent/knowledge/security-basics.md), diferenciei explicitamente vulnerabilidade, ameaça e risco (com analogia simples) e expandi as boas práticas para incluir **autenticação forte/MFA**, **atualização contínua (patch management)** e **backups testados**.
+2. **Roteiro defensivo rigoroso:** na skill [`vulnerability-analysis`](skills/vulnerability-analysis/SKILL.md), o agente pausa se a autorização não estiver clara, faz **uma pergunta de contexto por vez** antes de sugerir comandos e nunca promete que um sistema está "100% seguro".
+3. **Validação em código local de laboratório:** em [`agent/app.py`](agent/app.py), apliquei consulta SQL parametrizada e corrigi o nome da coluna na query (`usename` → `username`) para manter o exemplo limpo e funcional em ambiente de estudo.
+
+### Como rodar o agente no harness
+
+1. Clone ou baixe este repositório:
+   ```bash
+   git clone https://github.com/lukastorresu/ProjetoCsecMentor.git
+   cd ProjetoCsecMentor
+   ```
+2. Abra o terminal **dentro da pasta do projeto** (para que o harness leia `AGENTS.md`, `agent/persona.md`, `agent/knowledge/` e `skills/`).
+3. Inicie o harness de sua preferência — por exemplo, **Hermes** (`hermes`) ou **Google Antigravity** (abrindo a pasta do projeto no app/IDE).
+4. Converse naturalmente com o agente. Exemplos para testar a especialização:
+   - *"Revise o arquivo `agent/app.py` e me diga se o SQL Injection foi mitigado e o que ainda pode melhorar."*
+   - *"Tenho um servidor Ubuntu de laboratório exposto na internet, como começo a proteger?"*
+
+### Evidências (prints)
+
+Os prints dos testes estão salvos em [`docs/images/`](docs/images/):
+
+#### Análise no Hermes (`agent/app.py`)
+
+![Análise do código no Hermes](docs/images/Print%201%20Analise%20Hermes.png)
+
+#### Perguntas de contexto em cenário de laboratório
+
+![Perguntas de contexto do agente](docs/images/Print%202%20Perguntas%20de%20Contexto.png)
 
 ---
 
@@ -119,12 +179,14 @@ dio-agent/
 ├── AGENTS.md                Definição do agente (lida pelo harness)
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
+│   ├── app.py               Código local de laboratório para testes (login SQLite parametrizado)
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           Base de conhecimento (DIO e fundamentos de segurança)
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
 └── docs/
     ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+    ├── youcom-mcp.md        Como conectar a busca do You.com
+    └── images/              Prints e evidências dos testes
 ```
 
 ---
